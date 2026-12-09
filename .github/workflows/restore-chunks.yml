@@ -1,0 +1,33 @@
+name: Restore exact uploaded source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".restore/chunk-20.b64"
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Decode and extract original ZIP
+        run: |
+          mkdir -p /tmp/mikoamd-restore
+          cat .restore/chunk-*.b64 | base64 --decode > /tmp/mikoamd-restore/project.zip
+          unzip -oq /tmp/mikoamd-restore/project.zip -d .
+          rm -rf .restore
+      - name: Commit exact source files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "Restore exact original mikoAMD source"
+            git push
+          fi
