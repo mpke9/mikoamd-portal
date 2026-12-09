@@ -4,18 +4,17 @@ import React, { useState } from 'react';
 import { Download, Link2, AlertTriangle, CheckCircle2, Loader2, ShieldAlert } from 'lucide-react';
 
 interface ResolvedFormat {
-  quality: string;
-  ext: string;
-  sizeLabel?: string;
-  downloadUrl: string;
+  label: string;
+  type: string;
+  quality?: string;
+  extension?: string;
+  url: string;
 }
 
 interface MediaResolveResponse {
   platform: string;
   title?: string;
-  thumbnailUrl?: string;
-  previewUrl?: string;
-  formats?: ResolvedFormat[];
+  downloads?: ResolvedFormat[];
 }
 
 export function VideoDownloader() {
@@ -61,7 +60,7 @@ export function VideoDownloader() {
       <div className="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 space-y-4">
         <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
           <span>Platform didukung:</span>
-          {['YouTube', 'TikTok', 'Instagram Reels / Post'].map((p) => (
+          {['YouTube', 'TikTok', 'Instagram', 'Facebook', 'X / Twitter', 'CapCut', 'Pinterest', 'Douyin'].map((p) => (
             <span
               key={p}
               className="px-2.5 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium"
@@ -79,7 +78,7 @@ export function VideoDownloader() {
               required
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              placeholder="Tempel tautan video publik (https://...)"
+              placeholder="Tempel tautan publik dari platform yang didukung (https://...)"
               className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-transparent text-sm focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-100"
             />
           </div>
@@ -104,8 +103,8 @@ export function VideoDownloader() {
         <div className="p-4 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs space-y-1.5">
           <div className="font-semibold flex items-center gap-1.5">
             <AlertTriangle className="w-4 h-4" />
-            {errorInfo.code === 'SERVICE_NOT_CONFIGURED'
-              ? 'Backend Media Worker Belum Aktif'
+            {errorInfo.code === 'API_NOT_CONFIGURED'
+              ? 'API BetaBotz Belum Diatur'
               : 'Permintaan Tidak Dapat Diproses'}
           </div>
           <p className="leading-relaxed">{errorInfo.message}</p>
@@ -116,34 +115,24 @@ export function VideoDownloader() {
         <div className="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 space-y-4">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-              <CheckCircle2 className="w-4 h-4" /> Tautan terverifikasi ({media.platform})
+              <CheckCircle2 className="w-4 h-4" /> Hasil dari BetaBotz ({media.platform})
             </span>
           </div>
 
           {media.title && <h3 className="text-sm font-semibold">{media.title}</h3>}
 
-          {media.previewUrl && (
-            <video
-              controls
-              poster={media.thumbnailUrl}
-              src={media.previewUrl}
-              className="w-full max-h-72 rounded-xl bg-black"
-            />
-          )}
-
-          {media.formats && media.formats.length > 0 ? (
+          {media.downloads && media.downloads.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {media.formats.map((fmt, idx) => (
+              {media.downloads.map((fmt, idx) => (
                 <a
                   key={idx}
-                  href={fmt.downloadUrl}
+                  href={fmt.url}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center justify-between p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-medium"
                 >
                   <span>
-                    {fmt.quality} ({fmt.ext.toUpperCase()})
-                    {fmt.sizeLabel ? ` • ${fmt.sizeLabel}` : ''}
+                    {fmt.label}{fmt.quality ? ` · ${fmt.quality}` : ''}{fmt.extension ? ` (${fmt.extension.toUpperCase()})` : ''}
                   </span>
                   <Download className="w-4 h-4" />
                 </a>
@@ -151,7 +140,7 @@ export function VideoDownloader() {
             </div>
           ) : (
             <p className="text-xs text-zinc-500">
-              Worker tidak mengembalikan daftar stream yang dapat diunduh untuk tautan ini.
+BetaBotz tidak mengembalikan file media untuk tautan ini.
             </p>
           )}
         </div>

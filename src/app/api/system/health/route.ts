@@ -8,8 +8,9 @@ export async function GET() {
     status: 'OPERATIONAL',
     timestamp: new Date().toISOString(),
     integrations: {
-      geminiAi: Boolean(process.env.GEMINI_API_KEY),
-      mediaWorker: Boolean(process.env.MEDIA_RESOLVER_ENDPOINT),
+      betaBotz: Boolean(process.env.BETABOTZ_API_KEY),
+      mediaWorker: Boolean(process.env.BETABOTZ_API_KEY),
+      accountDatabase: Boolean(process.env.DATABASE_URL && process.env.SESSION_SECRET),
       database: Boolean(process.env.DATABASE_URL),
     },
     metrics,

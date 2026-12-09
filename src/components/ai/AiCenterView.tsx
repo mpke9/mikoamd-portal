@@ -93,7 +93,7 @@ const ASSISTANTS: AssistantMode[] = [
   {
     id: 'prompt-gen',
     name: 'Prompt Generator',
-    shortDesc: 'Susun prompt terstruktur untuk Gemini, ChatGPT, & Midjourney',
+    shortDesc: 'Susun prompt terstruktur untuk berbagai model AI dan generator visual',
     placeholder: 'Jelaskan tujuan prompt dan target model AI...',
     icon: Sparkles,
   },
@@ -117,7 +117,7 @@ const STORAGE_KEY_HISTORY = 'mikoamd_ai_history_v1';
 const STORAGE_KEY_OPT_IN = 'mikoamd_ai_opt_in_v1';
 const MAX_FILE_BYTES = 500 * 1024;
 
-export function AiCenterView() {
+export function AiCenterView({ userId }: { userId: string }) {
   const [selectedMode, setSelectedMode] = useState<string>('general');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
@@ -126,6 +126,9 @@ export function AiCenterView() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const [saveHistory, setSaveHistory] = useState<boolean>(false);
+  const [historyLoaded, setHistoryLoaded] = useState(false);
+  const historyKey = `${STORAGE_KEY_HISTORY}:${userId}`;
+  const optInKey = `${STORAGE_KEY_OPT_IN}:${userId}`;
   const [attachedFile, setAttachedFile] = useState<{ name: string; content: string } | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const chatEndRef = useRef<HTMLDivElement | null>(null);
@@ -134,12 +137,12 @@ export function AiCenterView() {
 
   useEffect(() => {
     try {
-      const optInRaw = localStorage.getItem(STORAGE_KEY_OPT_IN);
+      const optInRaw = localStorage.getItem(optInKey);
       const isOptedIn = optInRaw === 'true';
       setSaveHistory(isOptedIn);
 
       if (isOptedIn) {
-        const savedRaw = localStorage.getItem(STORAGE_KEY_HISTORY);
+        const savedRaw = localStorage.getItem(historyKey);
         if (savedRaw) {
           const parsed = JSON.parse(savedRaw);
           if (Array.isArray(parsed)) setMessages(parsed);
@@ -147,21 +150,24 @@ export function AiCenterView() {
       }
     } catch {
       // Ignore
+    } finally {
+      setHistoryLoaded(true);
     }
-  }, []);
+  }, [historyKey, optInKey]);
 
   useEffect(() => {
+    if (!historyLoaded) return;
     try {
-      localStorage.setItem(STORAGE_KEY_OPT_IN, String(saveHistory));
+      localStorage.setItem(optInKey, String(saveHistory));
       if (saveHistory) {
-        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(messages.slice(-50)));
+        localStorage.setItem(historyKey, JSON.stringify(messages.slice(-50)));
       } else {
-        localStorage.removeItem(STORAGE_KEY_HISTORY);
+        localStorage.removeItem(historyKey);
       }
     } catch {
       // Ignore
     }
-  }, [messages, saveHistory]);
+  }, [messages, saveHistory, historyLoaded, historyKey, optInKey]);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -223,6 +229,7 @@ export function AiCenterView() {
           assistantId: selectedMode,
           message: trimmed,
           fileContext: fileData?.content,
+          history: visibleMessages.slice(-12).map(({ role, content }) => ({ role, content })),
         }),
       });
 
@@ -339,7 +346,7 @@ export function AiCenterView() {
               <button
                 onClick={() => {
                   setMessages([]);
-                  localStorage.removeItem(STORAGE_KEY_HISTORY);
+                  localStorage.removeItem(historyKey);
                 }}
                 className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
               >

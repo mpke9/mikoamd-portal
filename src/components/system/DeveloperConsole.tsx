@@ -8,8 +8,9 @@ interface HealthPayload {
   status: string;
   timestamp: string;
   integrations: {
-    geminiAi: boolean;
+    betaBotz: boolean;
     mediaWorker: boolean;
+    accountDatabase: boolean;
     database: boolean;
   };
   metrics: {
@@ -120,10 +121,10 @@ export function DeveloperConsole() {
             <Bot className="w-4 h-4" />
           </div>
           <div className="mt-2 text-lg font-bold text-zinc-900 dark:text-zinc-100">
-            {health?.integrations.geminiAi ? 'Configured' : 'Not Configured'}
+            {health?.integrations.betaBotz ? 'Configured' : 'Not Configured'}
           </div>
           <div className="text-[11px] text-zinc-500 mt-1">
-            {health?.integrations.geminiAi ? 'GEMINI_API_KEY aktif' : 'Set GEMINI_API_KEY di Vercel/env'}
+            {health?.integrations.betaBotz ? 'BETABOTZ_API_KEY aktif' : 'Set BETABOTZ_API_KEY di Vercel/env'}
           </div>
         </div>
 
@@ -133,10 +134,10 @@ export function DeveloperConsole() {
             <Database className="w-4 h-4" />
           </div>
           <div className="mt-2 text-lg font-bold text-zinc-900 dark:text-zinc-100">
-            {health?.integrations.database ? 'Connected' : 'Local Fallback'}
+            {health?.integrations.accountDatabase ? 'Connected' : 'Not Configured'}
           </div>
           <div className="text-[11px] text-zinc-500 mt-1">
-            {health?.integrations.database ? 'Prisma DB aktif' : 'In-Memory & LocalStorage'}
+            {health?.integrations.accountDatabase ? 'PostgreSQL + sesi akun aktif' : 'Tambah DATABASE_URL + SESSION_SECRET'}
           </div>
         </div>
 

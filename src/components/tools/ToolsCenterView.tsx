@@ -11,6 +11,7 @@ import {
   ArrowLeft,
   ArrowUpRight,
   Search,
+  WandSparkles,
 } from 'lucide-react';
 import { BratGenerator } from './BratGenerator';
 import { ImageStudio } from './ImageStudio';
@@ -18,6 +19,7 @@ import { AudioVideoStudio } from './AudioVideoStudio';
 import { PdfWorkbench } from './PdfWorkbench';
 import { TextUtilities } from './TextUtilities';
 import { VideoDownloader } from './VideoDownloader';
+import { BetaBotzImageGenerator } from './BetaBotzImageGenerator';
 
 export type ToolKey =
   | 'brat'
@@ -25,7 +27,8 @@ export type ToolKey =
   | 'audio-video'
   | 'pdf-workbench'
   | 'text-utilities'
-  | 'video-downloader';
+  | 'video-downloader'
+  | 'ai-image-generator';
 
 type ToolCategory = 'Semua' | 'Media & Desain' | 'Dokumen & Teks' | 'Downloader';
 
@@ -80,11 +83,19 @@ const TOOLS_CATALOG: ToolDefinition[] = [
     icon: Type,
   },
   {
+    id: 'ai-image-generator',
+    title: 'AI Image Generator',
+    category: 'Media & Desain',
+    description: 'Generate gambar dari prompt teks melalui BetaBotz API.',
+    badge: 'BetaBotz AI',
+    icon: WandSparkles,
+  },
+  {
     id: 'video-downloader',
     title: 'Media Downloader',
     category: 'Downloader',
-    description: 'Pemeriksa tautan & pengunduh MP4/MP3 untuk YouTube, TikTok, dan Instagram publik.',
-    badge: 'Backend Worker',
+    description: 'Unduh media publik dari YouTube, TikTok, Instagram, Facebook, X, CapCut, dan lainnya lewat BetaBotz.',
+    badge: 'BetaBotz API',
     icon: Download,
   },
 ];
@@ -137,6 +148,7 @@ export function ToolsCenterView({ activeTool, onSelectTool }: ToolsCenterViewPro
           {currentToolDef.id === 'pdf-workbench' && <PdfWorkbench />}
           {currentToolDef.id === 'text-utilities' && <TextUtilities />}
           {currentToolDef.id === 'video-downloader' && <VideoDownloader />}
+          {currentToolDef.id === 'ai-image-generator' && <BetaBotzImageGenerator />}
         </div>
       </section>
     );

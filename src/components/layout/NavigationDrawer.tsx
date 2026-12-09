@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { X, User, Wrench, Bot, CalendarCheck, Activity, ArrowUpRight } from 'lucide-react';
+import { X, User, Wrench, Bot, CalendarCheck, Activity, ArrowUpRight, Palette, UserCircle2 } from 'lucide-react';
 import { ActiveRoute } from './Navbar';
 
 interface NavigationDrawerProps {
@@ -32,7 +32,7 @@ const MENU_ITEMS: {
   {
     id: 'ai-center',
     title: 'AI Assistant Center',
-    subtitle: '10 Asisten AI spesialis berbasis API aman',
+    subtitle: '10 mode asisten dengan BetaBotz API',
     icon: Bot,
   },
   {
@@ -40,6 +40,18 @@ const MENU_ITEMS: {
     title: 'Notes & Personal Utilities',
     subtitle: 'Catatan autosave, kalkulator ilmiah, timer, & konverter',
     icon: CalendarCheck,
+  },
+  {
+    id: 'appearance',
+    title: 'Appearance Studio',
+    subtitle: 'Background animasi, warna, dan tema',
+    icon: Palette,
+  },
+  {
+    id: 'account',
+    title: 'Akun & Profil Pengguna',
+    subtitle: 'Login opsional dan edit profil akun',
+    icon: UserCircle2,
   },
   {
     id: 'system-status',

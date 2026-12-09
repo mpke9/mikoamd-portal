@@ -1,14 +1,16 @@
 'use client';
 
 import React from 'react';
-import { Menu, ArrowLeft, Moon, Sun, Terminal } from 'lucide-react';
+import { Menu, ArrowLeft, Moon, Sun, Terminal, UserCircle2 } from 'lucide-react';
 
 export type ActiveRoute =
   | 'profile'
   | 'tools'
   | 'ai-center'
   | 'productivity'
-  | 'system-status';
+  | 'system-status'
+  | 'appearance'
+  | 'account';
 
 interface NavbarProps {
   activeRoute: ActiveRoute;
@@ -18,6 +20,8 @@ interface NavbarProps {
   onToggleTheme: () => void;
   subViewTitle?: string | null;
   onBackFromSubView?: () => void;
+  userName?: string | null;
+  onOpenAccount: () => void;
 }
 
 export function Navbar({
@@ -28,6 +32,8 @@ export function Navbar({
   onToggleTheme,
   subViewTitle,
   onBackFromSubView,
+  userName,
+  onOpenAccount,
 }: NavbarProps) {
   const showBack = Boolean(subViewTitle) || activeRoute !== 'profile';
 
@@ -79,6 +85,19 @@ export function Navbar({
             <Terminal className="w-4 h-4" />
           </button>
 
+          <button
+            onClick={onOpenAccount}
+            title={userName ? `Akun ${userName}` : 'Login atau mode tamu'}
+            className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 px-2.5 py-2 text-xs text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+          >
+            <UserCircle2 className="h-4 w-4" />
+            <span>{userName || 'Akun'}</span>
+          </button>
+          <button
+            onClick={onOpenAccount}
+            aria-label="Buka akun"
+            className="sm:hidden p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+          ><UserCircle2 className="w-4 h-4" /></button>
           <button
             onClick={onToggleTheme}
             aria-label="Ganti Tema"

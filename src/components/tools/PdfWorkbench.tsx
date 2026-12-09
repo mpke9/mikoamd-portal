@@ -42,7 +42,7 @@ export function PdfWorkbench() {
 
   const setResultBytes = (bytes: Uint8Array, filename: string) => {
     if (outputPdfUrl) URL.revokeObjectURL(outputPdfUrl);
-    const blob = new Blob([new Uint8Array(bytes).buffer as ArrayBuffer], { type: 'application/pdf' });
+    const blob = new Blob([new Uint8Array(bytes)], { type: 'application/pdf' });
     setOutputPdfUrl(URL.createObjectURL(blob));
     setOutputFileName(filename);
   };

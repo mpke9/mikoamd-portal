@@ -11,6 +11,9 @@ model User {
   id           String          @id @default(cuid())
   email        String          @unique
   name         String?
+  username     String?         @unique
+  avatarUrl    String?
+  bio          String?         @db.VarChar(180)
   passwordHash String?
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
@@ -53,7 +56,11 @@ model AppSetting {
   theme              String   @default("dark")
   enableAiHistory    Boolean  @default(false)
   enableCloudSync    Boolean  @default(false)
-  preferredAiModel   String   @default("gemini-2.5-flash")
+  preferredAiModel   String   @default("betabotz-openai-custom")
+  backgroundPreset   String   @default("aurora")
+  accentColor        String   @default("violet")
+  motionEnabled      Boolean  @default(true)
+  customBackgroundUrl String?  @db.VarChar(1000)
   updatedAt          DateTime @updatedAt
 }
 

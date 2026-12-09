@@ -62,10 +62,13 @@ function safeEvaluateMath(expr: string): string {
   }
 }
 
-export function ProductivitySuite() {
+export function ProductivitySuite({ userId }: { userId: string }) {
   const [activeTab, setActiveTab] = useState<TabKey>('notes');
 
   const [notes, setNotes] = useState<NoteItem[]>([]);
+  const [storageLoaded, setStorageLoaded] = useState(false);
+  const notesStorageKey = `${NOTES_STORAGE_KEY}:${userId}`;
+  const todosStorageKey = `${TODOS_STORAGE_KEY}:${userId}`;
   const [activeNoteId, setActiveNoteId] = useState<string | null>(null);
   const [noteSearch, setNoteSearch] = useState('');
   const [noteCategoryFilter, setNoteCategoryFilter] = useState('Semua');
@@ -94,39 +97,43 @@ export function ProductivitySuite() {
 
   useEffect(() => {
     try {
-      const savedNotes = localStorage.getItem(NOTES_STORAGE_KEY);
+      const savedNotes = localStorage.getItem(notesStorageKey);
       if (savedNotes) {
         const parsed: NoteItem[] = JSON.parse(savedNotes);
         setNotes(parsed);
         if (parsed[0]) setActiveNoteId(parsed[0].id);
       }
-      const savedTodos = localStorage.getItem(TODOS_STORAGE_KEY);
+      const savedTodos = localStorage.getItem(todosStorageKey);
       if (savedTodos) setTodos(JSON.parse(savedTodos));
     } catch {
       // Ignore
+    } finally {
+      setStorageLoaded(true);
     }
-  }, []);
+  }, [notesStorageKey, todosStorageKey]);
 
   useEffect(() => {
+    if (!storageLoaded) return;
     setSaveIndicator('Menyimpan...');
     const timer = setTimeout(() => {
       try {
-        localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
+        localStorage.setItem(notesStorageKey, JSON.stringify(notes));
         setSaveIndicator('Tersimpan otomatis');
       } catch {
         setSaveIndicator('Gagal menyimpan');
       }
     }, 350);
     return () => clearTimeout(timer);
-  }, [notes]);
+  }, [notes, notesStorageKey, storageLoaded]);
 
   useEffect(() => {
+    if (!storageLoaded) return;
     try {
-      localStorage.setItem(TODOS_STORAGE_KEY, JSON.stringify(todos));
+      localStorage.setItem(todosStorageKey, JSON.stringify(todos));
     } catch {
       // Ignore
     }
-  }, [todos]);
+  }, [todos, todosStorageKey, storageLoaded]);
 
   useEffect(() => {
     if (!swRunning) return;

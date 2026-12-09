@@ -10,11 +10,15 @@ import {
   MessageCircle,
   Instagram,
   Music2,
+  Palette,
+  UserCircle2,
 } from 'lucide-react';
 import { ActiveRoute } from '../layout/Navbar';
+import type { AccountUser } from '../account/AccountView';
 
 interface ProfileViewProps {
   onNavigate: (route: ActiveRoute) => void;
+  user: AccountUser | null;
 }
 
 const TECH_STACK = [
@@ -26,12 +30,12 @@ const TECH_STACK = [
   'Dan Lain-lain',
 ];
 
-export function ProfileView({ onNavigate }: ProfileViewProps) {
+export function ProfileView({ onNavigate, user }: ProfileViewProps) {
   return (
     <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-7 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-medium">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-medium backdrop-blur">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
             Jatim Blitar • Pelajar
           </div>
@@ -48,6 +52,14 @@ export function ProfileView({ onNavigate }: ProfileViewProps) {
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
             Teruslah belajar dan jadi kaya biar tidak diselingkuhi. ASEKK GEBOLL MASSEE!!!
           </p>
+
+          {user && (
+            <div className="flex max-w-xl items-center gap-3 rounded-2xl border border-violet-500/25 bg-violet-500/5 p-3 backdrop-blur-xl">
+              {user.avatarUrl ? <img src={user.avatarUrl} alt="Foto profil akun" className="h-11 w-11 rounded-xl object-cover" /> : <div className="grid h-11 w-11 place-items-center rounded-xl bg-violet-500/15 font-bold text-violet-500">{(user.name || user.email).slice(0, 1).toUpperCase()}</div>}
+              <div className="min-w-0 flex-1"><div className="text-xs font-semibold">Login sebagai {user.name || 'Pengguna'}</div><div className="truncate text-[11px] text-zinc-500">@{user.username || user.email}</div></div>
+              <button onClick={() => onNavigate('account')} className="rounded-lg border border-violet-500/30 px-2.5 py-1.5 text-[11px] font-medium text-violet-600 dark:text-violet-300">Profil</button>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <a
@@ -76,6 +88,19 @@ export function ProfileView({ onNavigate }: ProfileViewProps) {
               AI Assistant Center
             </button>
           </div>
+
+          <button
+            onClick={() => onNavigate('appearance')}
+            className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-900"
+          >
+            <Palette className="h-4 w-4" /> Customize Background
+          </button>
+          <button
+            onClick={() => onNavigate('account')}
+            className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-900"
+          >
+            <UserCircle2 className="h-4 w-4" /> Akun Pengguna
+          </button>
 
           <div className="pt-4 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
             <a

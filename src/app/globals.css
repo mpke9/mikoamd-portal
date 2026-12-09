@@ -1,2 +1,82 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light dark;
+  --site-accent: #8b5cf6;
+}
+html, body { min-height: 100%; }
+body { background: #f8fafc; }
+html.dark body { background: #09090b; }
+.site-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--site-accent) 12%, transparent), transparent 54%), #09090b;
+}
+.site-background--none { background: #f8fafc; }
+html.dark .site-background--none { background: #09090b; }
+.site-background--aurora::before,
+.site-background--aurora::after,
+.background-aurora::before,
+.background-aurora::after {
+  content: "";
+  position: absolute;
+  width: 58vw;
+  height: 58vw;
+  min-width: 420px;
+  min-height: 420px;
+  border-radius: 9999px;
+  filter: blur(95px);
+  opacity: .22;
+  background: var(--site-accent);
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+}
+.site-background--aurora::before { left: -15%; top: -28%; }
+.site-background--aurora::after { right: -18%; bottom: -35%; background: #0891b2; animation-delay: -9s; }
+.background-aurora::before { left: 28%; top: 22%; width: 34vw; height: 34vw; background: #7c3aed; opacity: .13; animation-delay: -5s; }
+.background-aurora::after { display: none; }
+.site-background--stars {
+  background-image: radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,.55), transparent), radial-gradient(1px 1px at 140px 90px, rgba(255,255,255,.38), transparent), radial-gradient(2px 2px at 260px 160px, color-mix(in srgb, var(--site-accent) 80%, white), transparent), radial-gradient(1px 1px at 80px 220px, rgba(255,255,255,.36), transparent), radial-gradient(1px 1px at 340px 40px, rgba(255,255,255,.45), transparent);
+  background-size: 380px 280px;
+  background-color: #080b16;
+  animation: star-pan 55s linear infinite;
+}
+.site-background--grid {
+  background-color: #09090b;
+  background-image: linear-gradient(rgba(148,163,184,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.08) 1px, transparent 1px), radial-gradient(ellipse at center, color-mix(in srgb, var(--site-accent) 24%, transparent), transparent 66%);
+  background-size: 44px 44px, 44px 44px, 100% 100%;
+  mask-image: linear-gradient(to bottom, black, transparent 96%);
+}
+.site-background--mesh { background: radial-gradient(at 15% 15%, color-mix(in srgb, var(--site-accent) 30%, transparent), transparent 38%), radial-gradient(at 85% 15%, rgba(6,182,212,.20), transparent 34%), radial-gradient(at 75% 85%, rgba(244,63,94,.14), transparent 42%), #09090b; background-size: 150% 150%; animation: mesh-shift 28s ease-in-out infinite alternate; }
+.background-bubbles { position: absolute; inset: 0; }
+.background-bubbles span { position: absolute; bottom: -120px; left: calc(var(--bubble-index, 0) * 12%); width: 110px; height: 110px; border: 1px solid color-mix(in srgb, var(--site-accent) 30%, transparent); border-radius: 50%; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--site-accent) 18%, transparent), transparent 65%); animation: bubble-rise 22s linear infinite; }
+.background-bubbles span:nth-child(1) { left: 4%; animation-delay: -4s; width: 70px; height: 70px; }
+.background-bubbles span:nth-child(2) { left: 18%; animation-delay: -14s; width: 130px; height: 130px; }
+.background-bubbles span:nth-child(3) { left: 31%; animation-delay: -8s; width: 48px; height: 48px; }
+.background-bubbles span:nth-child(4) { left: 49%; animation-delay: -18s; width: 95px; height: 95px; }
+.background-bubbles span:nth-child(5) { left: 63%; animation-delay: -2s; width: 150px; height: 150px; }
+.background-bubbles span:nth-child(6) { left: 77%; animation-delay: -12s; width: 60px; height: 60px; }
+.background-bubbles span:nth-child(7) { left: 89%; animation-delay: -6s; width: 105px; height: 105px; }
+.background-bubbles span:nth-child(8) { left: 38%; animation-delay: -21s; width: 42px; height: 42px; }
+.site-background--still, .site-background--still::before, .site-background--still::after, .site-background--still * { animation: none !important; }
+.background-preview { position: relative; height: 86px; overflow: hidden; background-color: #09090b; }
+.preview-aurora { background: radial-gradient(ellipse at 18% 20%, color-mix(in srgb, var(--preview-accent) 85%, transparent), transparent 55%), radial-gradient(ellipse at 75% 90%, #0891b2, transparent 45%), #09090b; }
+.preview-stars { background-image: radial-gradient(1px 1px at 12px 18px, white, transparent), radial-gradient(1px 1px at 70px 60px, white, transparent), radial-gradient(2px 2px at 130px 25px, var(--preview-accent), transparent); background-size: 150px 90px; }
+.preview-grid { background-image: linear-gradient(#64748b55 1px, transparent 1px), linear-gradient(90deg, #64748b55 1px, transparent 1px); background-size: 20px 20px; }
+.preview-bubbles { background: radial-gradient(circle at 30% 30%, var(--preview-accent), transparent 25%), radial-gradient(circle at 75% 70%, #0891b2, transparent 25%), #09090b; }
+.preview-mesh { background: radial-gradient(at 20% 20%, var(--preview-accent), transparent 50%), radial-gradient(at 90% 70%, #0891b2, transparent 48%), #09090b; }
+.preview-clean { background: #09090b; }
+@keyframes aurora-drift { from { transform: translate3d(-4%, 0, 0) scale(1); } to { transform: translate3d(12%, 8%, 0) scale(1.18); } }
+@keyframes star-pan { from { background-position: 0 0; } to { background-position: 0 560px; } }
+@keyframes mesh-shift { from { background-position: 0 0; } to { background-position: 100% 100%; } }
+@keyframes bubble-rise { 0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; } 12% { opacity: .65; } 85% { opacity: .5; } 100% { transform: translate3d(45px, -115vh, 0) rotate(170deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .site-background, .site-background::before, .site-background::after, .site-background * { animation: none !important; } }
+
+html:not(.dark) .site-background--stars { background-color: #101827; }
+html:not(.dark) .site-background--grid { background-color: #eef2ff; background-image: linear-gradient(rgba(71,85,105,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(71,85,105,.10) 1px, transparent 1px), radial-gradient(ellipse at center, color-mix(in srgb, var(--site-accent) 18%, transparent), transparent 66%); }
+html:not(.dark) .site-background--mesh { background: radial-gradient(at 15% 15%, color-mix(in srgb, var(--site-accent) 20%, transparent), transparent 38%), radial-gradient(at 85% 15%, rgba(6,182,212,.14), transparent 34%), radial-gradient(at 75% 85%, rgba(244,63,94,.10), transparent 42%), #f8fafc; }
+
+.site-background--custom { background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
