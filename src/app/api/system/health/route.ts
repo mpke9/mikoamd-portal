@@ -3,6 +3,7 @@ import { logger } from '@/services/loggerService';
 
 export async function GET() {
   const metrics = logger.getMetrics();
+
   return NextResponse.json({
     status: 'OPERATIONAL',
     timestamp: new Date().toISOString(),

@@ -11,7 +11,11 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const { category = 'ACTIVITY', level = 'INFO', message, metadata } = body;
-    if (!message || typeof message !== 'string') return NextResponse.json({ error: 'Pesan log wajib diisi.' }, { status: 400 });
+
+    if (!message || typeof message !== 'string') {
+      return NextResponse.json({ error: 'Pesan log wajib diisi.' }, { status: 400 });
+    }
+
     const entry = logger.log(category, level, message.slice(0, 300), { metadata });
     return NextResponse.json({ entry });
   } catch {

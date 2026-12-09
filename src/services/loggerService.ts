@@ -48,8 +48,12 @@ class LoggerService {
       statusCode: extra?.statusCode,
       metadata: this.redact(extra?.metadata),
     };
+
     this.buffer.unshift(entry);
-    if (this.buffer.length > MAX_BUFFER_SIZE) this.buffer.pop();
+    if (this.buffer.length > MAX_BUFFER_SIZE) {
+      this.buffer.pop();
+    }
+
     return entry;
   }
 
@@ -66,6 +70,7 @@ class LoggerService {
       apiLogs.length > 0
         ? Math.round(apiLogs.reduce((acc, cur) => acc + (cur.durationMs || 0), 0) / apiLogs.length)
         : 0;
+
     return { totalRequests: total, errorCount: errors, avgDurationMs };
   }
 }
