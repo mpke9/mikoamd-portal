@@ -1,12 +1,20 @@
 import { defineConfig } from "@neon/config/v1";
 
 export default defineConfig({
-  // Postgres is provisioned by default for this Neon project.
+  // Declare your Neon services here
   auth: false,
-  // New development branches expire automatically.
+  // Branch policy: per-branch tuning
   branch: (branch) => {
-    if (branch.isDefault) return {};
-    if (!branch.exists) return { ttl: "7d" };
+    if (branch.isDefault) {
+      // Default branch: no overrides, uses project defaults
+      return {};
+    }
+    if (!branch.exists) {
+      // New non-default branches: auto-expire
+      // Run `neon checkout <name>` to create a new branch with these settings
+      return { ttl: "7d" };
+    }
+    // Existing branch: no changes
     return {};
   },
 });
