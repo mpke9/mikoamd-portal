@@ -1,3 +1,7 @@
+import dotenv from 'dotenv';
+dotenv.config({ path: '.env.local' });
+dotenv.config();
+
 import { spawnSync } from 'node:child_process';
 
 if (!process.env.DATABASE_URL) {
